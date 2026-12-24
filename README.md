@@ -12,8 +12,9 @@ Most of my work is in private repositories, because it belongs to companies or c
 
 | Project | What to look at |
 | --- | --- |
-| [Portfolio](https://github.com/jdds97/Portfolio) | The stories behind this page, and an exercise: find the missing booking |
+| [My portfolio](https://jdds97.github.io/Portfolio/) | The stories behind this page, and an exercise: find the missing booking |
 | [ShortenerURL](https://github.com/jdds97/ShortenerURL) | A small Django API that doesn't lose a visit. The simple version counted 36 of 100 |
+| [GestorTareas](https://github.com/jdds97/GestorTareas) | A task manager from 2025. I came back in 2026, wrote the first tests, and five of nine failed |
 | [directoproducciones.com](https://directoproducciones.com) | A TV production company, moved from WordPress to Astro and Cloudflare |
 | [nazarenodoshermanasfs.com](https://nazarenodoshermanasfs.com) | The futsal club of my town, with 560 articles they manage alone |
 
