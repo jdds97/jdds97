@@ -63,7 +63,13 @@ GestorTareas and tic-tac-toe are from when I was learning. I went back to them, 
 
 ## What I use
 
-Python, FastAPI, Django, SQLAlchemy, PostgreSQL, Redis, Celery, AWS, Terraform, Docker and pytest. Also TypeScript, React, Next.js and Astro.
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="scenes/laptop.svg#still"><img src="scenes/laptop.svg" width="100%" alt="The lid of a laptop fills up with stickers: the logos of the tools named below, and two that say: do we need it, and a 200 is not proof."></picture>
+
+- **To design it:** DDD, hexagonal architecture, CQRS and events.
+- **To build it:** Python, FastAPI, Django, SQLAlchemy, PostgreSQL, Redis, Celery and pytest.
+- **To run it:** AWS, Terraform, Docker, GitLab CI and GitHub Actions.
+- **For the part people see:** TypeScript, React, Next.js, Astro and Cloudflare Workers.
+- **With AI:** Claude Code, Gemini and MCP servers.
 
 ## When I close the laptop
 
@@ -77,4 +83,4 @@ Techno and festivals, the gym, video games, films, philosophy books and travelli
 
 [jesusdediossanchez@gmail.com](mailto:jesusdediossanchez@gmail.com) · [LinkedIn](https://www.linkedin.com/in/jesus-de-dios-sanchez)
 
-<sub>The scenes are SVG files without scripts, made by [one Python file](scenes/build.py). They stay still if your system asks for less motion.</sub>
+<sub>The scenes are SVG files without scripts, made by [one Python file](scenes/build.py). The logos come from Simple Icons and Devicon. They stay still if your system asks for less motion.</sub>

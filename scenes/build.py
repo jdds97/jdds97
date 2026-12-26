@@ -9,7 +9,9 @@ So the drawings travel inside each file, the letters are drawings too, and time 
 import base64
 import functools
 import io
+import json
 import math
+import random
 import sys
 from pathlib import Path
 
@@ -331,6 +333,68 @@ def walk():
     scene.save("walk.svg")
 
 
+def laptop():
+    """The stickers of the site, one by one. When the lid is full they fall, and it starts again."""
+    scene = Scene(1000, 556, 17, "What I use, as stickers on a laptop")
+    line = f'stroke="{INK}" stroke-width="6"'
+    scene.add(
+        f'<path d="M50 516V38Q50 6 82 6H918Q950 6 950 38V516Z" fill="#c3cdf0" {line}/>',
+        f'<path d="M14 514H986V528Q986 550 964 550H36Q14 550 14 528Z" fill="#9fabda" {line}/><path d="M420 514H580V521H420Z" fill="{INK}"/>',
+    )
+    size, dice = 92, random.Random(5)
+    slogans = {"need": "Do we need it?", "proof": "A 200 is not proof"}
+
+    def draw(one):
+        """The sticker around 0,0, with its width."""
+        back, ink = one.get("back"), one.get("ink")
+        logo = lambda x, side: f'<g transform="translate({x - side / 2:.1f} {-side / 2:.1f}) scale({side / one["box"]:.4f})">' + "".join(f'<path fill="{fill}" d="{d}"/>' for fill, d in one["paths"]) + "</g>"
+        paper = lambda width, height, round_: (
+            f'<rect x="{-width / 2:.1f}" y="{-height / 2:.1f}" width="{width:.1f}" height="{height:.1f}" rx="{round_:.1f}" fill="#fff" stroke="{INK}" stroke-width="6" paint-order="stroke"/>'
+            f'<rect x="{-width / 2 + 5:.1f}" y="{-height / 2 + 5:.1f}" width="{width - 10:.1f}" height="{height - 10:.1f}" rx="{max(round_ - 5, 0):.1f}" fill="{back}"/>'
+        )
+        shape = one["shape"]
+        if shape == "round":
+            return paper(size, size, size / 2) + logo(0, size * 0.58), size
+        if shape == "square":
+            return paper(size * 0.92, size * 0.92, size * 0.22) + logo(0, size * 0.6), size * 0.92
+        if shape == "pill":
+            long, side = wide(one["name"], 20), size * 0.32 if "paths" in one else 0
+            width = long + side + (10 if side else 0) + 38
+            color = ink or one["paths"][0][0]
+            return paper(width, size * 0.66, size * 0.33) + (logo(-width / 2 + 17 + side / 2, side) if side else "") + scene.text(width / 2 - 20 - long, 7, one["name"], 20, color), width
+        if shape in ("word", "say"):
+            words, letters = (one["word"], 38) if shape == "word" else (slogans[one["id"]], 23)
+            width = wide(words, letters) + 38
+            return paper(width, letters + 32, 14) + scene.text(0, letters * 0.36, words, letters, ink, middle=True), width
+        if shape == "hexagon":
+            hexagon = "M50 5 89 27.5v45L50 95 11 72.5v-45z"
+            inside = f'<path d="M50 32 66 41v18L50 68 34 59V41z" fill="{ink}"/><path d="M50 32V17M66 59l13 7.5M34 59l-13 7.5" stroke="{ink}" stroke-width="6"/>'
+            return f'<g transform="translate(-50 -50)" stroke-linejoin="round" stroke-linecap="round"><path d="{hexagon}" fill="#fff" stroke="{INK}" stroke-width="16"/><path d="{hexagon}" fill="{back}" stroke="#fff" stroke-width="9"/>{inside}</g>', 100
+        href, ratio = picture(ART / f"things/{one['art']}.webp", size * 1.7)
+        return image(href, -size * ratio / 2, -size / 2, size * ratio, size), size * ratio
+
+    rows, row, used = [], [], 0
+    for one in json.loads((SITE / "src/data/stickers.json").read_text()):
+        body, width = draw(one)
+        if used + width > 850:
+            rows, row, used = [*rows, row], [], 0
+        row.append((body, width))
+        used += width + 11
+    rows.append(row)
+    step, count = 490 / len(rows), 0
+    for i, row in enumerate(rows):
+        x = 500 - (sum(width for _, width in row) + 11 * (len(row) - 1)) / 2
+        for body, width in row:
+            at, falls = 0.2 + count * 0.24, 14.6 + dice.random() * 0.9
+            turn, spin = dice.uniform(-10, 10), dice.choice((-1, 1)) * dice.uniform(60, 200)
+            on, off = f"opacity:1;transform:rotate({turn:.1f}deg)", f"opacity:0;transform:rotate({turn + 22:.1f}deg) scale(2)"
+            play = scene.frames([(0, off), (at, off), (at + 0.2, f"opacity:1;transform:rotate({turn:.1f}deg) scale(.93)"), (at + 0.32, on), (falls, on + ";animation-timing-function:cubic-bezier(.5,0,.9,.6)"), (falls + 0.9, f"opacity:1;transform:translateY(620px) rotate({spin:.0f}deg)"), (falls + 0.91, off), (17, off)], ease="ease-out")
+            scene.css.append(f".{play}{{transform:rotate({turn:.1f}deg)}}")
+            scene.add(f'<g transform="translate({x + width / 2:.1f} {17 + step * (i + 0.5) + dice.uniform(-5, 5):.1f})"><g class="{play}">{body}</g></g>')
+            x, count = x + width + 11, count + 1
+    scene.save("laptop.svg")
+
+
 def likes():
     """What he does when he closes the laptop, all on the same beat."""
     scene = Scene(1000, 330, 4, "When I close the laptop")
@@ -409,5 +473,6 @@ if __name__ == "__main__":
     for order, (name, file, label) in enumerate([("pifmaker", "pifmaker", "PIFMAKER"), ("bigvape", "bigvape", "Big Vape"), ("directo", "directo", "Directo"), ("nazareno", "nazareno", "Nazareno FS")]):
         poster(name, file, label, order, look=1 if name == "directo" else 0)
     walk()
+    laptop()
     likes()
     arrival()
