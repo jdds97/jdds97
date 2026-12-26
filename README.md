@@ -1,28 +1,36 @@
-# The system said it was sent. I check that it arrived.
+# I make sure things arrive
 
-I'm Jesús de Dios, a Python backend engineer from Seville. I connect systems we don't control, like smart locks, booking channels and a police registry, and I make sure nothing gets lost in between.
+I'm Jesús de Dios, a software engineer from Seville. I work on backend and architecture, mostly with Python and AWS. My projects connect systems that fail in different ways, like smart locks, booking channels, tills and online shops, and I check that nothing gets lost in between.
 
-In my last job I built the backend of a holiday rental platform: seven services with FastAPI and PostgreSQL, on AWS, with Terraform and around 8,500 automated tests. I once compared 1,727 reports with what was really there. 28 were missing.
+**[Open my portfolio](https://jdds97.github.io/Portfolio/)**. There is an exercise in it: find the missing booking.
 
-I'm moving to the Netherlands in January 2027. I'm an EU citizen, so I don't need a visa. I'm looking for a product team, to stay with one product for a long time.
+## Work you can visit
 
-## What you can open
+The code of these is private, because it belongs to companies or clients.
 
-Most of my work is in private repositories, because it belongs to companies or clients. These you can check yourself.
-
-| Project | What to look at |
+| Project | What I did |
 | --- | --- |
-| [My portfolio](https://jdds97.github.io/Portfolio/) | The stories behind this page, and an exercise: find the missing booking |
+| [Volts](https://volts360.com) | A platform for holiday rentals. I was the main author of the backend: seven services with FastAPI and PostgreSQL that talk through events, on AWS with Terraform |
+| [PIFMAKER](https://www.pifmaker.nl) | Documents that patients can understand. I worked on the document themes, the HTML export and the login |
+| [Big Vape](https://bigvape.es) | A shop with a counter and a website. I installed the till and wrote the program that keeps one stock for both |
+| [Directo Producciones](https://directoproducciones.com) | A TV production company, moved from WordPress to Astro and Cloudflare |
+| [Nazareno Dos Hermanas FS](https://nazarenodoshermanasfs.com) | The futsal club of my town. They manage the news, teams, results and shop on their own |
+
+## Code you can read
+
+| Repository | What to look at |
+| --- | --- |
 | [ShortenerURL](https://github.com/jdds97/ShortenerURL) | A small Django API that doesn't lose a visit. The simple version counted 36 of 100 |
-| [GestorTareas](https://github.com/jdds97/GestorTareas) | A task manager from 2025. I came back in 2026, wrote the first tests, and five of nine failed |
-| [directoproducciones.com](https://directoproducciones.com) | A TV production company, moved from WordPress to Astro and Cloudflare |
-| [nazarenodoshermanasfs.com](https://nazarenodoshermanasfs.com) | The futsal club of my town, with 560 articles they manage alone |
+| [GestorTareas](https://github.com/jdds97/GestorTareas) | Django and Next.js. A session that renews itself in the middle of a form |
+| [tic-tac-toe](https://github.com/jdds97/tic-tac-toe) | A small game with the rules apart from Next.js and MongoDB |
+
+GestorTareas and tic-tac-toe are from when I was learning. I went back to them, and each README says what I had done wrong.
 
 ## How I work
 
-- **Read it back.** A 200, a green test or a merge doesn't prove anything. I look at the final state.
-- **Do we need it?** I always want to build the best version of everything. So I ask this first, mostly to myself.
-- **AI proposes, evidence decides.** I use Claude Code every day, and I review everything it writes.
+- **Do we need it?** I always want to build the best version of everything, so I ask this first, mostly to myself.
+- **Read it back.** A 200 or a green test doesn't prove that something arrived. I look at the final state.
+- **AI proposes, evidence decides.** I use AI agents every day, and I check what they write.
 
 ## What I use
 
