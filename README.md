@@ -1,22 +1,48 @@
-# I make sure things arrive
+<a href="https://jdds97.github.io/Portfolio/">
+  <picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="scenes/hero-night.svg#still">
+  <source media="(prefers-reduced-motion: reduce)" srcset="scenes/hero-day.svg#still">
+  <source media="(prefers-color-scheme: dark)" srcset="scenes/hero-night.svg">
+    <img src="scenes/hero-day.svg" width="100%" alt="I make sure things arrive. A cartoon of me pushes a trolley through Seville. A database, a mailbox, a list of tests, an alarm and a plan fall on it. A ship's wheel bounces off.">
+  </picture>
+</a>
 
-I'm Jesús de Dios, a software engineer from Seville. I work on backend and architecture, mostly with Python and AWS. My projects connect systems that fail in different ways, like smart locks, booking channels, tills and online shops, and I check that nothing gets lost in between.
+# I'm Jesús de Dios, a software engineer from Seville
 
-[![A cartoon of me pushes a trolley with a database, a mailbox, a list of tests and an alarm through Seville](https://raw.githubusercontent.com/jdds97/Portfolio/main/docs/hero.webp)](https://jdds97.github.io/Portfolio/)
+I work on backend and architecture, mostly with Python and AWS. My projects connect systems that fail in different ways, like smart locks, booking channels, tills and online shops, and I check that nothing gets lost in between.
 
 **[Open my portfolio](https://jdds97.github.io/Portfolio/)**, in English, Spanish or Dutch. You can turn off a service there and see what happens to its messages.
+
+## When a service is off, its messages wait
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="scenes/canal-night.svg#still">
+  <source media="(prefers-reduced-motion: reduce)" srcset="scenes/canal-day.svg#still">
+  <source media="(prefers-color-scheme: dark)" srcset="scenes/canal-night.svg">
+  <img src="scenes/canal-day.svg" width="100%" alt="Seven houses on a canal, one for each service. An envelope flies from Bookings to Check-in and then to Locks. The lights of Locks are off, so the envelope waits at the door until they come back.">
+</picture>
+
+This is [Volts](https://volts360.com), a platform for holiday rentals. I was the main author of its backend: seven services with FastAPI and PostgreSQL that talk through events, on AWS with Terraform. Each service has its own data and its own queue, so one can stop without taking the others with it.
 
 ## Work you can visit
 
 The code of these is private, because it belongs to companies or clients.
 
+<p align="center">
+  <a href="https://www.pifmaker.nl"><picture><source media="(prefers-reduced-motion: reduce)" srcset="scenes/poster-pifmaker.svg#still"><img src="scenes/poster-pifmaker.svg" width="136" alt="Poster of PIFMAKER. It turns round and shows the website."></picture></a>
+  <a href="https://bigvape.es"><picture><source media="(prefers-reduced-motion: reduce)" srcset="scenes/poster-bigvape.svg#still"><img src="scenes/poster-bigvape.svg" width="136" alt="Poster of Big Vape. It turns round and shows the website."></picture></a>
+  <a href="https://directoproducciones.com"><picture><source media="(prefers-reduced-motion: reduce)" srcset="scenes/poster-directo.svg#still"><img src="scenes/poster-directo.svg" width="136" alt="Poster of Directo Producciones. It turns round and shows the website."></picture></a>
+  <a href="https://nazarenodoshermanasfs.com"><picture><source media="(prefers-reduced-motion: reduce)" srcset="scenes/poster-nazareno.svg#still"><img src="scenes/poster-nazareno.svg" width="136" alt="Poster of Nazareno Dos Hermanas FS. It turns round and shows the website."></picture></a>
+</p>
+
 | Project | What I did |
 | --- | --- |
-| [Volts](https://volts360.com) | A platform for holiday rentals. I was the main author of the backend: seven services with FastAPI and PostgreSQL that talk through events, on AWS with Terraform |
 | [PIFMAKER](https://www.pifmaker.nl) | Documents that patients can understand. I worked on the document themes, the HTML export and the login |
 | [Big Vape](https://bigvape.es) | A shop with a counter and a website. I installed the till and wrote the program that keeps one stock for both |
 | [Directo Producciones](https://directoproducciones.com) | A TV production company, moved from WordPress to Astro and Cloudflare |
 | [Nazareno Dos Hermanas FS](https://nazarenodoshermanasfs.com) | The futsal club of my town. They manage the news, teams, results and shop on their own |
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="scenes/walk.svg#still"><img src="scenes/walk.svg" width="100%" alt=""></picture>
 
 ## Code you can read
 
@@ -39,6 +65,16 @@ GestorTareas and tic-tac-toe are from when I was learning. I went back to them, 
 
 Python, FastAPI, Django, SQLAlchemy, PostgreSQL, Redis, Celery, AWS, Terraform, Docker and pytest. Also TypeScript, React, Next.js and Astro.
 
+## When I close the laptop
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="scenes/likes.svg#still"><img src="scenes/likes.svg" width="100%" alt="Six cartoons of me jump to the beat of an equaliser: lifting a barbell, playing on the computer, watching a film with popcorn, on a pile of books, with a suitcase, and building a lamp."></picture>
+
+Techno and festivals, the gym, video games, films, philosophy books and travelling. I also film and edit games for the futsal club of my town.
+
 ## Write to me
 
+<a href="mailto:jesusdediossanchez@gmail.com"><picture><source media="(prefers-reduced-motion: reduce)" srcset="scenes/arrival.svg#still"><img src="scenes/arrival.svg" width="100%" alt="I arrive at a canal in the Netherlands with a suitcase, and a big envelope opens. The letter says: write to me."></picture></a>
+
 [jesusdediossanchez@gmail.com](mailto:jesusdediossanchez@gmail.com) · [LinkedIn](https://www.linkedin.com/in/jesus-de-dios-sanchez)
+
+<sub>The scenes are SVG files without scripts, made by [one Python file](scenes/build.py). They stay still if your system asks for less motion.</sub>
