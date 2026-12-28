@@ -3,7 +3,7 @@
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="scenes/hero-night.svg#still">
   <source media="(prefers-reduced-motion: reduce)" srcset="scenes/hero-day.svg#still">
   <source media="(prefers-color-scheme: dark)" srcset="scenes/hero-night.svg">
-    <img src="scenes/hero-day.svg" width="100%" alt="I make sure things arrive. A cartoon of me pushes a trolley through Seville. A database, a mailbox, a list of tests, an alarm and a plan fall on it. A ship's wheel bounces off.">
+    <img src="scenes/hero-day.svg" width="100%" alt="You press a button. I build what happens behind it. Somebody books a flat on a phone. The booking goes through my code, the data, the queue and the notices, with me and my laptop in the middle. The second time the notices are broken, so the message waits in the queue. I fix it, and it arrives.">
   </picture>
 </a>
 
@@ -11,7 +11,7 @@
 
 I work on backend and architecture, mostly with Python and AWS. My projects connect systems that fail in different ways, like smart locks, booking channels, tills and online shops, and I check that nothing gets lost in between.
 
-**[Open my portfolio](https://jdds97.github.io/Portfolio/)**, in English, Spanish or Dutch. You can turn off a service there and see what happens to its messages.
+**[Open my portfolio](https://jdds97.github.io/Portfolio/)**, in English, Spanish or Dutch. You can break things there and see what happens.
 
 ## When a service is off, its messages wait
 
