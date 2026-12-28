@@ -3,7 +3,7 @@
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="scenes/hero-night.svg#still">
   <source media="(prefers-reduced-motion: reduce)" srcset="scenes/hero-day.svg#still">
   <source media="(prefers-color-scheme: dark)" srcset="scenes/hero-night.svg">
-    <img src="scenes/hero-day.svg" width="100%" alt="You press a button. I build what happens behind it. Somebody books a flat on a phone. The booking goes through my code, the data, the queue and the notices, with me and my laptop in the middle. The second time the notices are broken, so the message waits in the queue. I fix it, and it arrives.">
+    <img src="scenes/hero-day.svg" width="100%" alt="You press a button. I build what happens behind it. Somebody books a flat on a phone. Behind it there is a house in Seville with its front open: upstairs, me and my code; downstairs, the data, the queue and the notices. Each room is lit when the booking gets there. The second time the notices are broken, so the message waits in the queue. I fix it, and it arrives.">
   </picture>
 </a>
 

@@ -142,16 +142,18 @@ def tiles(scene, y, size, dim, seconds):
 
 def hero(night):
     """Somebody books a flat. The second time a piece is broken, and nothing gets lost."""
-    scene = Scene(1000, 840, 27, "You press a button. I build what happens behind it.")
-    sky, sun, dim, words, panel, edge = ("#2c2474", "#fff0c2", 0.72, "#fff", "#14103a", "#6d64b8") if night else (OCHRE, ORANGE, 1, INK, ROAD, INK)
-    scene.add(f'<rect width="1000" height="840" fill="{sky}"/><circle cx="{905 if night else 800}" cy="{90 if night else 250}" r="{48 if night else 180}" fill="{sun}"/>')
-    city, ratio = picture(ART / "sevilla.webp", 560, dim, 72)
-    scene.add(*(image(city, 40 + i * 400 * ratio, 286, 400 * ratio + 0.5, 400) for i in (-1, 0)))
+    scene = Scene(1000, 880, 27, "You press a button. I build what happens behind it.")
+    sky, sun, dim, words, wall = ("#2c2474", "#fff0c2", 0.72, "#fff", "#b9b3e6") if night else (OCHRE, ORANGE, 1, INK, "#fff")
+    scene.add(f'<rect width="1000" height="880" fill="{sky}"/><circle cx="{878 if night else 886}" cy="{216 if night else 350}" r="{44 if night else 190}" fill="{sun}"/>')
+    tower, ratio = picture(ART / "giralda.webp", 1000, dim, 76)
+    scene.add(image(tower, 856, 164, 562 * ratio, 562))
+    street, ratio = picture(ART / "street.webp", 300, dim, 74)
+    scene.add(*(image(street, i * 150 * ratio, 574, 150 * ratio + 0.5, 150) for i in range(math.ceil(1000 / 150 / ratio))))
     row, _ = picture(ART / "azulejos.webp", 80, dim, box=(0, 256, 1024, 512))
-    scene.add(f'<rect y="682" width="1000" height="60" fill="{INK}"/>', *(image(row, i * 200, 686, 200.5, 50) for i in range(5)))
-    scene.add(f'<rect y="740" width="1000" height="100" fill="{ROAD}"/>')
-    for i, line in enumerate(("You press a button.", "I build what happens", "behind it.")):
-        scene.add(scene.text(38, 72 + i * 62, line, 62, words))
+    scene.add(f'<rect y="722" width="1000" height="60" fill="{INK}"/>', *(image(row, i * 200, 726, 200.5, 50) for i in range(5)))
+    scene.add(f'<rect y="780" width="1000" height="100" fill="{ROAD}"/>')
+    for i, line in enumerate(("You press a button.", "I build what happens behind it.")):
+        scene.add(scene.text(38, 64 + i * 58, line, 54, words))
 
     def on(*windows, still=False, level=1.0, other=0.0):
         """Only visible in some windows of the loop."""
@@ -173,76 +175,102 @@ def hero(night):
             steps += [(at, "transform:none"), (at + 0.13, "transform:scale(1.16,.9)"), (at + 0.26, "transform:scale(.95,1.08)"), (at + 0.4, "transform:none")]
         return scene.frames(steps + [(scene.seconds, "transform:none")])
 
-    # The same units as the drawing of the site, a little bigger.
-    big = 780 / 640
-    scene.add(f'<g transform="translate(112 208) scale({big})" stroke-linejoin="round" stroke-linecap="round">')
-    scene.add(f'<rect x="248" y="6" width="386" height="428" rx="22" fill="{panel}" stroke="{edge}" stroke-width="6"/>')
-    scene.add(f'<path d="M222 122H566V334H222" fill="none" stroke="{INK}" stroke-width="24"/><path d="M222 122H566V334H222" fill="none" stroke="#6d64b8" stroke-width="13"/>')
+    # The same units as the drawing of the site, a little bigger: a house open at the front.
+    big = 1.2
+    scene.add(f'<g transform="translate(64 170) scale({big})" stroke-linejoin="round" stroke-linecap="round">')
+    tiled, _ = picture(ART / "roof.webp", 150)
+    scene.add(
+        f'<g stroke="{INK}"><path d="M576-14V20M552-6l48-10M558-14l6 12M580-19l6 12M594-22l6 12" fill="none" stroke-width="4"/>'
+        f'<g fill="{wall}" stroke-width="5"><path d="M494 30v-34h34v34z"/><path d="M487-14h48v11h-48z"/><rect x="250" y="66" width="380" height="430" stroke-width="6"/></g>'
+        f'<rect x="247" y="476" width="386" height="30" fill="{COBALT}" stroke-width="6"/></g>',
+        image(tiled, 234, 4, 412, 68),
+    )
 
-    def part(x, y, height, name, label, at, lights, moments):
-        """A piece of the machine. It is in the dark until the booking gets there."""
+    # The lights are on until somebody presses. Then each room waits for the booking.
+    ROOMS = {
+        "code": ((262, 80, 356, 218), "#a9d3ff", [(0, 1.9), (2.6, 12), (13.9, 27)]),
+        "data": ((506, 312, 112, 156), ORANGE, [(0, 1.9), (4.3, 12), (15.4, 27)]),
+        "queue": ((384, 312, 112, 156), "#58c98f", [(0, 1.9), (6, 12), (16.9, 27)]),
+        "notices": ((262, 312, 112, 156), OCHRE, [(0, 1.9), (7.7, 12), (21.4, 27)]),
+    }
+    dark = lambda lights: [(a[1], b[0]) for a, b in zip(lights, lights[1:])]
+    for (x, y, width, height), light, lights in ROOMS.values():
+        box = f'x="{x}" y="{y}" width="{width}" height="{height}"'
+        scene.add(f'<rect {box} fill="{ROAD}"/><rect {box} fill="{light}" class="{on(*lights, still=True)}"/>')
+        if x == 262 and y == 312:
+            scene.add(f'<rect {box} fill="#7d1b2c" class="{on((12, 21.4))}"/>')
+        scene.add(f'<rect {box} fill="none" stroke="{INK}" stroke-width="5"/>')
+    scene.add(f'<path d="M222 206H602V404H222" fill="none" stroke="{INK}" stroke-width="20"/><path d="M222 206H602V404H222" fill="none" stroke="#8f87d6" stroke-width="10"/>')
+
+    def part(x, y, height, name, label, at, room, moments):
+        """What is in a room. It is in the dark until the booking gets there."""
+        lights = ROOMS[room][2]
         if name:
             href, ratio = picture(ART / f"things/{name}.webp", height * 2.1)
-            dark, _ = picture(ART / f"things/{name}.webp", height * 1.2, shadow=True)
+            black, _ = picture(ART / f"things/{name}.webp", height * 1.2, shadow=True)
             box = (x - height * ratio / 2, y - height / 2, height * ratio, height)
-            drawn, shade = image(href, *box), image(dark, *box)
+            drawn, shade = image(href, *box), image(black, *box)
+            word = lambda fill: scene.text(ROOMS[room][0][0] + (43 if room == "data" else 56), at, label, 20, fill, middle=True)
         else:
+            place = 'transform="translate(-24 68) scale(1.13)"'
             drawn = (
-                f'<g stroke="{INK}" stroke-width="6"><path d="M312 160h28l6 18h-40z" fill="#a9d3ff"/><rect x="270" y="80" width="112" height="82" rx="10" fill="{ORANGE}"/>'
+                f'<g stroke="{INK}" stroke-width="6" {place}><path d="M312 160h28l6 18h-40z" fill="#fff"/><rect x="270" y="80" width="112" height="82" rx="10" fill="{ORANGE}"/>'
                 f'<rect x="281" y="91" width="90" height="60" rx="4" fill="{INK}"/><path d="M307 108l-14 13 14 13M345 108l14 13-14 13M332 105l-12 32" fill="none" stroke="#7ff0b8"/></g>'
             )
-            shade = f'<path d="M267 77h118v88h-39l6 16h-52l6-16h-39z" fill="{INK}"/>'
-        nights = [(0, lights[0][0])] + [(a[1], b[0]) for a, b in zip(lights, lights[1:])]
-        scene.add(f'<g class="mid {bump(*moments)}">', drawn, f'<g class="{on(*nights, level=0.5)}">{shade}</g></g>')
-        scene.add(scene.text(x, at, label, 23, "#fff", middle=True))
+            shade = f'<path {place} d="M267 77h118v88h-39l6 16h-52l6-16h-39z" fill="{INK}"/>'
+            word = lambda fill: scene.text(276, at, label, 25, fill)
+        scene.add(f'<g class="mid {bump(*moments)}">', drawn, f'<g class="{on(*dark(lights), level=0.5)}">{shade}</g></g>')
+        scene.add(f'<g class="{on(*lights, still=True)}">{word(INK)}</g><g class="{on(*dark(lights))}">{word("#fff")}</g>')
 
-    part(326, 122, 0, None, "My code", 58, [(2.6, 12), (13.9, 27)], (2.6, 13.9))
-    part(566, 124, 100, "database", "Data", 58, [(4.3, 12), (15.4, 27)], (4.3, 15.4))
-    part(566, 328, 104, "queue", "Queue", 414, [(6, 12), (16.9, 27)], (6, 16.9))
-    part(326, 330, 98, "broadcast", "Notices", 414, [(7.7, 12), (21.4, 27)], (7.7, 12.1, 21.4, 22.7))
-    scene.add(f'<g class="{on((12, 21.4))}"><circle cx="368" cy="292" r="22" fill="#e5342c" stroke="{INK}" stroke-width="5"/><path d="M360 284l16 16m0-16-16 16" stroke="#fff" stroke-width="6"/></g>')
+    part(344, 206, 0, None, "My code", 118, "code", (2.6, 13.9))
+    part(548, 404, 92, "database", "Data", 338, "data", (4.3, 15.4))
+    part(440, 403, 100, "queue", "Queue", 338, "queue", (6, 16.9))
+    part(318, 405, 94, "broadcast", "Notices", 338, "notices", (7.7, 12.1, 21.4, 22.7))
+    scene.add(f'<g class="{on((12, 21.4))}"><circle cx="352" cy="382" r="21" fill="#e5342c" stroke="{INK}" stroke-width="5"/><path d="M344 374l16 16m0-16-16 16" stroke="#fff" stroke-width="6"/></g>')
 
     # He types only while something is broken.
-    him, ratio = picture(ART / "laptop.webp", 420)
+    him, ratio = picture(ART / "laptop.webp", 460)
     shake, blink = [(0, "transform:none"), (19.2, "transform:none")], [(0, "opacity:0"), (19.2, "opacity:0")]
     for k in range(1, 18):
         shake.append((19.2 + k * 0.12, "transform:translateY(-3px) rotate(.8deg)" if k % 2 else "transform:none"))
         blink.append((19.2 + k * 0.12, f"opacity:{int(k % 4 < 2)}"))
     keys = scene.frames(blink + [(21.4, "opacity:0"), (27, "opacity:0")], ease="step-end")
     scene.css.append(f".{keys}{{opacity:0}}")
-    scene.add(image(him, 446 - 98 * ratio, 138, 196 * ratio, 196, class_="foot " + scene.frames(shake + [(21.4, "transform:none"), (27, "transform:none")], ease="linear")))
-    scene.add(f'<path class="{keys}" d="M370 156l-10 10 10 10M516 156l10 10-10 10" fill="none" stroke="#7ff0b8" stroke-width="6"/>')
+    scene.add(image(him, 498 - 104 * ratio, 88, 208 * ratio, 208, class_="foot " + scene.frames(shake + [(21.4, "transform:none"), (27, "transform:none")], ease="linear")))
+    scene.add(f'<path class="{keys}" d="M424 120l-10 10 10 10M574 120l10 10-10 10" fill="none" stroke="{INK}" stroke-width="7"/>')
 
     # The phone.
     scene.add(
-        f'<rect x="10" y="16" width="220" height="408" rx="32" fill="{INK}" stroke="{INK}" stroke-width="5"/><rect x="21" y="29" width="198" height="382" rx="21" fill="#fff"/><rect x="92" y="36" width="56" height="11" rx="5.5" fill="{INK}"/>'
-        f'<rect x="33" y="60" width="174" height="104" rx="13" fill="#a9d3ff"/><path d="M78 146v-38l42-30 42 30v38z" fill="{ORANGE}" stroke="{INK}" stroke-width="6"/><rect x="108" y="118" width="24" height="28" fill="#fff" stroke="{INK}" stroke-width="5"/>',
-        scene.text(34, 196, "Flat in Seville", 20, INK),
-        '<path d="M37 218h104" stroke="#c9c6dd" stroke-width="10"/>',
+        f'<rect x="10" y="16" width="220" height="482" rx="34" fill="{INK}" stroke="{INK}" stroke-width="5"/><rect x="21" y="29" width="198" height="456" rx="23" fill="#fff"/><rect x="92" y="36" width="56" height="11" rx="5.5" fill="{INK}"/>'
+        f'<rect x="33" y="60" width="174" height="138" rx="13" fill="#a9d3ff"/><path d="M70 180v-46l50-36 50 36v46z" fill="{ORANGE}" stroke="{INK}" stroke-width="6"/><rect x="106" y="146" width="28" height="34" fill="#fff" stroke="{INK}" stroke-width="5"/>',
+        scene.text(34, 232, "Flat in Seville", 20, INK),
+        '<path d="M37 255h104" stroke="#c9c6dd" stroke-width="10"/>',
     )
     press = scene.frames([(0, "transform:none"), (1.6, "transform:none"), (1.75, "transform:scale(.93)"), (1.95, "transform:none"), (12.9, "transform:none"), (13.05, "transform:scale(.93)"), (13.25, "transform:none"), (27, "transform:none")])
-    button = lambda fill, label: f'<rect x="31" y="242" width="178" height="78" rx="18" fill="{fill}" stroke="{INK}" stroke-width="6"/>' + scene.text(120, 290, label, 25, "#fff", middle=True)
+    button = lambda fill, label: f'<rect x="31" y="284" width="178" height="86" rx="18" fill="{fill}" stroke="{INK}" stroke-width="6"/>' + scene.text(120, 336, label, 25, "#fff", middle=True)
     scene.add(f'<g class="mid {press}">', button("#6a6396", "Book"))
     scene.add(f'<g class="{on((0, 1.9), (12, 13.2))}">', button("#0f7d4d", "Book"), "</g>")
     scene.add(f'<g class="{on((4.3, 12), (15.4, 27), still=True)}">', button(COBALT, "Booked"), "</g></g>")
-    scene.add(f'<g class="{on((9.4, 12), (24.2, 27), still=True)}"><rect x="31" y="338" width="178" height="62" rx="14" fill="#a9d3ff" stroke="{INK}" stroke-width="5"/>', scene.text(120, 377, "See you soon", 19, INK, middle=True), "</g>")
+    scene.add(f'<g class="{on((9.4, 12), (24.2, 27), still=True)}"><rect x="31" y="392" width="178" height="72" rx="14" fill="#a9d3ff" stroke="{INK}" stroke-width="5"/>', scene.text(120, 435, "See you soon", 19, INK, middle=True), "</g>")
 
     # The booking goes round the machine: (when it leaves, where from, where to).
-    button_, code, data, queue, notices, phone = (120, 281), (326, 122), (566, 122), (566, 332), (326, 332), (130, 366)
+    button_, code, data, queue, notices, phone = (120, 327), (344, 206), (548, 404), (440, 404), (318, 404), (130, 428)
     at = lambda spot, seen=1, size=1: f"opacity:{seen};transform:translate({spot[0]}px,{spot[1]}px) scale({size})"
     trip = [(0, at(button_, 0))]
     for leaves in ((1.9, 3.6, 5.3, 7.0, 8.7), (13.2, 14.7, 16.2, 22.0, 23.5)):
         for k, (when, a, b) in enumerate(zip(leaves, (button_, code, data, queue, notices), (code, data, queue, notices, phone))):
             if k == 0:  # out of the phone by the pipe
-                trip += [(when - 0.02, at(a, 0)), (when, at(a)), (when + 0.45, at((238, 122)))]
+                trip += [(when - 0.02, at(a, 0)), (when, at(a)), (when + 0.45, at((238, 206)))]
             else:
                 trip.append((when, at(a)))
+            if k == 1:  # behind him, and down to the ground floor
+                trip += [(when + 0.4, at((602, 206))), (when + 0.63, at((602, 404)))]
             trip.append((when + 0.7, at(b, 0, 0.4) if b == phone else at(b)))
         trip.append((leaves[-1] + 0.72, at(button_, 0)))
     note = scene.frames(trip + [(27, at(button_, 0))])
     scene.css.append(f".{note}{{opacity:0}}")
     scene.add(f'<g class="{note}"><rect x="-25" y="-20" width="50" height="40" rx="7" fill="{OCHRE}" stroke="{INK}" stroke-width="6"/><path d="M-14-6H14M-14 6H4" stroke="{INK}" stroke-width="5"/></g>')
-    away, near = "opacity:0;transform:translate(190px,400px)", "opacity:1;transform:translate(128px,296px)"
+    away, near = "opacity:0;transform:translate(190px,470px)", "opacity:1;transform:translate(128px,342px)"
     taps = [(0, away)]
     for tap in (1.75, 13.05):
         taps += [(tap - 1, away), (tap - 0.25, near), (tap, near + " scale(.88)"), (tap + 0.2, near), (tap + 0.6, away)]
@@ -266,7 +294,7 @@ def hero(night):
         (23.5, 27, "It arrived.", "The customer noticed nothing."),
     ]
     for start, end, first, second in says:
-        rows = [(first, 782), (second, 822)] if second else [(first, 802)]
+        rows = [(first, 822), (second, 862)] if second else [(first, 842)]
         # One sentence leaves before the next one comes.
         window = (start and start + 0.12, end if end == 27 else end - 0.14)
         scene.add(f'<g class="{on(window, still=end == 27)}">', *(scene.text(38, y, line, 34, "#fff") for line, y in rows), "</g>")
