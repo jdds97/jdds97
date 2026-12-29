@@ -496,7 +496,8 @@ def likes():
     hop = [scene.frames([(0, "transform:translateY(0) scale(1.03,.96)"), (beat * 0.45, f"transform:translateY(-{high}px) scale(.98,1.02)"), (beat, "transform:translateY(0) scale(1.03,.96)")], beat, "ease-in-out", delay=-beat * late) for high, late in ((13, 0), (9, 0.5))]
     for i, (name, label) in enumerate(people):
         middle = 86 + i * 165.6
-        file = ART / f"likes/{name}.webp"
+        # The site shows this one in another way, so the drawing lives here.
+        file = OUT / "art/books.webp" if name == "books" else ART / f"likes/{name}.webp"
         height = {"gym": 206, "games": 160, "films": 176, "books": 222, "travel": 178, "boards": 184}[name]
         href, ratio = picture(file, height * 1.7)
         if height * ratio > 158:
